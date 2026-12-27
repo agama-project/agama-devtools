@@ -1,0 +1,17 @@
+{
+  "scenario": "headless",
+  "zram": "off",
+  "mem_mib": 8192,
+  "run": "2",
+  "variant": "",
+  "iso": "isos/agama-memtest-headless-zramoff.iso",
+  "src_iso": "/home/jreidinger/prace/iso/Leap-16.1-online-installer-x86_64.install.iso",
+  "cpus": 2,
+  "disk": "20G",
+  "started_at": "2026-12-21T17:08:56+01:00",
+  "wall_s": 804,
+  "qemu_rc": 0,
+  "timed_out": false,
+  "done_marker": true,
+  "host": "6.12.0-160100.9-default"
+}

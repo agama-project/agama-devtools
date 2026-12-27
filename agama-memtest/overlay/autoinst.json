@@ -1,0 +1,52 @@
+{
+  "product": {
+    "id": "openSUSE_Leap"
+  },
+  "localization": {
+    "language": "en_US.UTF-8",
+    "keyboard": "us",
+    "timezone": "UTC"
+  },
+  "software": {
+    "patterns": [
+      "gnome",
+      "office",
+      "multimedia"
+    ]
+  },
+  "root": {
+    "password": "memtest"
+  },
+  "scripts": {
+    "pre": [
+      {
+        "name": "memtest-start",
+        "content": "#!/bin/bash\nmkdir -p /run/memtest\necho config > /run/memtest/phase\nif ! systemctl -q is-active memsampler.service; then\n  systemd-run --unit=memsampler --collect /bin/bash /run/initramfs/live/memtest/sampler.sh\nfi\n"
+      }
+    ],
+    "postPartitioning": [
+      {
+        "name": "memtest-partitioned",
+        "content": "#!/bin/bash\nmkdir -p /run/memtest\necho install > /run/memtest/phase\n"
+      }
+    ],
+    "post": [
+      {
+        "name": "memtest-done",
+        "chroot": false,
+        "content": "#!/bin/bash\nexec /bin/bash /run/initramfs/live/memtest/done.sh\n"
+      }
+    ]
+  },
+  "storage": {
+    "drives": [
+      {
+        "partitions": [
+          {
+            "generate": "mandatory"
+          }
+        ]
+      }
+    ]
+  }
+}
