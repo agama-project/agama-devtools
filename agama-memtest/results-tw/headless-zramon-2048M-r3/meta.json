@@ -1,0 +1,20 @@
+{
+  "scenario": "headless",
+  "zram": "on",
+  "mem_mib": 2048,
+  "run": "3",
+  "variant": "",
+  "iso": "isos-tw/agama-memtest-headless-zramon.iso",
+  "src_iso": "/home/jreidinger/prace/iso/agama-installer.x86_64-26.0.0-openSUSE-Build1.7.iso",
+  "product": "Tumbleweed",
+  "patterns": "gnome office multimedia",
+  "tag": "tw",
+  "cpus": 2,
+  "disk": "20G",
+  "started_at": "2026-12-23T10:18:40+01:00",
+  "wall_s": 1085,
+  "qemu_rc": 0,
+  "timed_out": false,
+  "done_marker": true,
+  "host": "6.12.0-160100.9-default"
+}
